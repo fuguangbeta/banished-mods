@@ -1,10 +1,10 @@
-﻿# Banished 功能模组合集 v1.3.1
+﻿# Banished 功能模组合集 v1.4.0
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
 ## 关于本模组 · *About These Mods*
 
-这是一组针对 Banished 1.0.7（build 170910）的轻量玩法调整，一共十三个，每个功能一个独立文件。它们只改动游戏原有的几处数值与组件参数，不新增建筑、不替换贴图、不引入任何外部素材，十三个加起来不到 300 KB。
+这是一组针对 Banished 1.0.7（build 170910）的轻量玩法调整，一共十四个，每个功能一个独立文件。它们只改动游戏原有的几处数值与组件参数，不新增建筑、不替换贴图、不引入任何外部素材，十四个加起来不到 300 KB。
 
 设计上刻意保持「一个功能一个开关」：想要什么就放什么进去，不想要直接删掉对应文件，彼此之间没有依赖。模组一旦做成合集，用户就很难只留其中一两项；拆开之后，取舍权在自己手里。
 
@@ -14,7 +14,7 @@
 
 地形工具是这组里唯一需要动手操作的功能。它借用了游戏里采石场那套「建成即重塑地形」的机制，用 1×1 的模板把改动范围压到单格，从而绕开原版「坡度太大不能建造」的限制。用法和边界在第 3 节写清楚了，建议先读一遍。
 
-This is a small set of gameplay tweaks for Banished 1.0.7 (build 170910): thirteen mods, one file each. They only change a handful of existing values and component parameters, with no new buildings, no replacement textures and no external assets, so the whole set stays under 30 KB.
+This is a small set of gameplay tweaks for Banished 1.0.7 (build 170910): fourteen mods, one file each. They only change a handful of existing values and component parameters, with no new buildings, no replacement textures and no external assets, so the whole set stays under 30 KB.
 
 The design keeps one feature per switch on purpose: drop in what you want, delete what you do not, and nothing depends on anything else. Mod packs tend to remove that choice; keeping the files separate keeps it with you.
 
@@ -27,9 +27,9 @@ The terrain tools are the only part that needs hands-on use. They borrow the qua
 ---
 ## 1. 模组清单 · *Mod List*
 
-十三个文件都放在 mods/ 目录下。
+十四个文件都放在 mods/ 目录下。
 
-All thirteen files live in mods/.
+All fourteen files live in mods/.
 
 | 文件 · File | 名称 · Name | 改动 · What it changes |
 |---|---|---|
@@ -42,6 +42,7 @@ All thirteen files live in mods/.
 | tooldurability.pkm | 工具寿命提升 | 铁质工具耐久 100→200、钢制 200→400 |
 | citizen.pkm | 市民体质 | 受寒量 12/6/3；野外/道路/石板路速度 0.67/1.34/1.67 |
 | herbregrow.pkm | 草药再生 | 草药随林木自然生长，幼林亦能出产；单次收获 4~5 |
+| weather.pkm | 天气 | 雨日约占一成四，晴天约占四成四；冬最湿最阴，夏最晒 |
 | schoolcapacity.pkm | 学校容量提升 | 学校在册学生上限 20→40 |
 | hospitalcapacity.pkm | 医院容量提升 | 诊所收治病人上限 30→60 |
 | tunneloptimize.pkm | 隧道优化 | 隧道拆除后可在原处重新修建 |
@@ -129,6 +130,13 @@ The fishing dock works on a 14-tile radius, the smallest service area in the gam
 草药不再只靠地图生成时的老林，任何树林长到四个月左右就会开始自然带出草药，采空的林地会随着林木生长慢慢恢复；单次采集可得四到五株。
 
 Herbs are no longer limited to the old growth the map starts with: once a forest is about four months old it begins to produce them, so harvested ground recovers as the trees mature. A single harvest yields four to five.
+
+---
+### 1.14 天气 · *Weather*
+
+降水概率整体重排：全年雨日约一成四，晴天占到四成四。冬天最湿也最阴，降雪集中在这一季；夏天日照最盛，偶有对流阵雨；春秋作为过渡，晴天多而雨日稀少。
+
+Precipitation is rebalanced to roughly one day in seven, with clear skies taking about forty-four percent of the year. Winter stays the wettest and greyest season and carries the snow; summer is the sunniest with occasional showers; spring and autumn sit in between.
 
 ---
 ## 2. 安装与卸载 · *Installation and Removal*
@@ -256,7 +264,7 @@ The other mods work fine without the patch; the limit simply stays at 999999.
 
 ## 5. 兼容性 · *Compatibility*
 
-十三个模组都通过覆盖原版模板实现，所以只要别的模组改了同一处内容，就会冲突。
+十四个模组都通过覆盖原版模板实现，所以只要别的模组改了同一处内容，就会冲突。
 
 All of them work by overriding vanilla templates, so any mod that touches the same content will conflict.
 
@@ -270,6 +278,7 @@ All of them work by overriding vanilla templates, so any mod that touches the sa
 | 工具寿命提升 | 任何修改工具类物品的模组 |
 | 市民体质 | 任何修改居民受寒量或移动速度的模组 |
 | 草药再生 | 任何修改草药、野生植物或林木刷新规则的模组 |
+| 天气 | 任何修改气候参数或天气生成表的模组 |
 | 学校容量提升 | 任何修改学校建筑的模组 |
 | 医院容量提升 | 任何修改诊所建筑的模组 |
 | 隧道优化 | 任何修改隧道建造规则或隧道分段模板的模组 |
