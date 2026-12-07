@@ -1,4 +1,4 @@
-﻿# Banished 功能模组合集 v1.4.0
+﻿# Banished 功能模组合集 v1.4.1
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
@@ -36,7 +36,7 @@ All fourteen files live in mods/.
 | storage10x.pkm | 存储容量提升 | 堆料场 250→2500、谷仓 6000→60000、市场 10000→100000、贸易站 60000→600000、手推车 2500→25000 |
 | infinitemine.pkm | 采石场与矿井无限产出 | 铁矿井与采石场最大产量 2000→2147483647 |
 | pasture2x.pkm | 牧场容量提升 | 牛 20→10、羊 16→8、鸡 6→3 |
-| limit8digit.pkm | 资源上限提升 | 资源上限输入框最大位数 6→8 位 |
+| limit8digit.pkm | 资源上限提升 | 资源上限输入框放宽至 8 位，贸易站数量放宽至 99999 |
 | terratools.pkm | 地形工具 | 三个 1×1 工具：抬高 1 格 / 降低 1 格 / 整平 |
 | tombstonehalf.pkm | 墓碑留存时间减半 | 墓碑寿命 60→30 个月，容差 12→6 |
 | tooldurability.pkm | 工具寿命提升 | 铁质工具耐久 100→200、钢制 200→400 |
@@ -70,13 +70,13 @@ Pasture capacity is pasture area divided by the required area per animal. Halvin
 
 ### 1.4 资源上限提升 · *Bigger Resource Limit Input*
 
-城镇大厅与生产建筑的资源上限输入框，原本最多 6 位数字。改成 8 位之后，输入框宽度也相应加宽，不至于数字被截断。
+城镇大厅与生产建筑的资源上限输入框放到 8 位，贸易站的数量输入框放到 5 位（99999）。输入框宽度也相应加宽，不至于数字被截断。
 
-游戏本体里还有一个 999999 的硬上限写在可执行文件里，改模组绕不过去。想真正填到 99999999，见第 4 节。
+游戏本体里还有两处硬上限写在可执行文件里（资源上限 999999、贸易数量 9999），改模组绕不过去。想真正放开，见第 4 节。
 
-The resource limit spinner allowed six digits; this allows eight, with a wider box so the value is not clipped.
+The resource-limit spinner now takes eight digits and the trade-quantity spinner five (up to 99999), with wider boxes so values are not clipped.
 
-The game also hard-caps the value at 999999 inside the executable, which no mod can reach. See section 4.
+The game also hard-caps resource limits at 999999 and trade amounts at 9999 inside the executable, which no mod can reach. See section 4.
 
 ### 1.5 地形工具 · *Terrain Tools*
 
@@ -234,8 +234,13 @@ limit8digit.pkm only widens the input box to eight digits. The game itself still
 To reach 99999999 you need a four-byte patch:
 ```
 偏移 offset : 0x7C317
-原值 before : 3F 42 0F 00   (999999)
+原值 before : 3F 42 0F 00   (999999)   资源上限
 新值 after  : FF E0 F5 05   (99999999)
+
+第二处（贸易站数量，同一脚本一并处理）：
+偏移 offset : 0x894B1
+原值 before : 0F 27 00 00   (9999)
+新值 after  : 9F 86 01 00   (99999)
 ```
 
 仓库里的 optional/exe-patch/ 提供了脚本：
@@ -243,7 +248,7 @@ To reach 99999999 you need a four-byte patch:
 The optional/exe-patch/ folder ships a patcher:
 
 - apply-patch.bat 双击运行，按提示输入游戏目录
-- 脚本会先校验原字节，对不上就中止，不做任何修改
+- 脚本会逐处校验原字节，对不上就中止，不做任何修改；已打过的会跳过
 - 会自动备份原文件为 Application-steam-x64.exe.orig_backup
 - restore.bat 用于还原
 
@@ -301,7 +306,7 @@ A note on the terrain tools: the vanilla build menu contains three hidden develo
 - 地形工具一次只能改一格，大面积施工需要一格一格来
 - 地形工具在水面上的深度基准是水面，不能用来挖深河道
 - 地形工具的标记需要手动拆除
-- 资源上限的 999999 硬上限需要改 exe，模组无法突破
+- 资源上限与贸易数量的硬上限写在 exe 里，需要打补丁才能突破
 
 - Storage, pasture, mine and tombstone changes apply only to new content; existing buildings and graves keep their original values.
 - The terrain tools change one tile at a time; large areas take repeated use.
