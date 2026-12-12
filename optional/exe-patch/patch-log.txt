@@ -1,0 +1,6 @@
+﻿[2026-12-12 23:09:47] backup C:\Users\A\AppData\Local\Temp\ptest4\Application-steam-x64.exe.backup-20261212-230947
+[2026-12-12 23:09:47] apply limit8digit @ 0x7C317
+[2026-12-12 23:09:47] apply trade99999 @ 0x894B1
+[2026-12-12 23:09:47] backup C:\Users\A\AppData\Local\Temp\ptest4\Application-steam-x64.exe.backup-20261212-230947-1
+[2026-12-12 23:09:47] restore limit8digit
+[2026-12-12 23:09:47] restore trade99999

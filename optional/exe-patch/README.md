@@ -1,47 +1,62 @@
-# exe 补丁工具 / Executable Patch Tool
+﻿# 可执行文件补丁工具 · EXE Patch Tool
 
-## 这是做什么的 / What it does
+> 只改 `Application-steam-x64.exe`，与任何 .pkm 模组互不影响。**每一项都可以单独安装、单独还原。**
 
-`limit8digit.pkm` 把「资源上限输入框」的长度从 6 位改成 8 位，但游戏本体里还有一个
-**硬编码的上限 999999**（写在 `Application-steam-x64.exe` 里）。想真正填到 99999999，
-需要改这 4 个字节。
+## 这是什么
 
-`limit8digit.pkm` allows 8 digits, but the game still hard-caps the value at 999999.
-That cap is a 4-byte constant inside `Application-steam-x64.exe`.
+游戏里有几个数值上限写在可执行文件里，模组改不到。这个工具把它们做成**一个个独立的开关**，你装哪个、还原哪个都由自己决定。
 
-```
-偏移 / offset : 0x7C317
-原值 / before : 3F 42 0F 00   (= 999999)
-新值 / after  : FF E0 F5 05   (= 99999999)
-```
+| 补丁 ID | 作用 | 需要的模组 |
+|---|---|---|
+| `limit8digit` | 资源上限 999999 → 99999999 | `limit8digit.pkm` |
+| `trade99999` | 贸易站每种物资 9999 → 99999 | `limit8digit.pkm` |
 
-## 用法 / Usage
+两项互不依赖：只想要贸易站，就只装 `trade99999`。
 
-1. 双击 `apply-patch.bat`，按提示输入游戏目录（含 `Application-steam-x64.exe` 的那一层）
-2. 脚本会自动备份原文件为 `Application-steam-x64.exe.orig_backup`
-3. 想还原：双击 `restore.bat`
+## 怎么用
 
-或直接传参 / or pass the path:
+双击 **`打补丁_Patch.bat`** → 输入游戏目录（含 `Application-steam-x64.exe` 的那一层）→ 按菜单选：
 
 ```
-apply-patch.bat "D:\Banished"
+1  apply ALL patches      全部安装
+2  apply ONE patch        任选一项安装
+3  restore ONE patch      任选一项还原
+4  restore ALL patches    全部还原
+5  refresh status         刷新状态
+0  exit                   退出
 ```
 
-## 安全说明 / Safety notes
+`查看状态_Status.bat` 只看不改；`全部还原_RestoreAll.bat` 一键回到原版（会先让你确认）。
 
-- 只改这 4 个字节，其余部分不动
-- 会先校验原字节；如果对不上（版本不同），**直接中止，不做任何修改**
-- 重复运行是安全的（已打过补丁会提示"无需修改"）
-- 原始文件备份在 exe 同目录，可随时还原
+## 安全设计
 
-## 适用范围 / Supported builds
+- **先校验再写盘**：每一项都核对原始 4 字节，对不上就判定「不是 1.0.7 版本」，**一个字节都不改**。
+- **全部检查通过才动手**：任何一项校验失败，整次操作中止。
+- **自动备份**：每次真正写入前，在游戏目录生成 `Application-steam-x64.exe.backup-年月日-时分秒`，绝不覆盖旧备份。
+- **原子写入**：先写临时文件再替换，中途断电不会留下半个文件。
+- **游戏在运行就拒绝**：检测到 Banished 进程直接退出，避免文件被占用。
+- **可反复执行**：已装过的会跳过，不会重复打补丁。
+- **日志**：同目录 `patch-log.txt` 记录每次操作。
 
-仅适用于 **Banished 1.0.7 build 170910**（exe 大小 2,132,176 字节）。
-其它版本请勿使用。
+## 常见问题
 
-Only for Banished 1.0.7 build 170910 (exe size 2,132,176 bytes).
+**装完没效果？**
+两个补丁都需要配套的 `limit8digit.pkm`，而且要重启游戏。
 
-## 免责 / Disclaimer
+**想退回原版？**
+`全部还原_RestoreAll.bat`，或者手动把任意一个 `.backup-*` 文件改名成 `Application-steam-x64.exe` 覆盖回去。
 
-修改游戏可执行文件属于个人使用行为，请自行承担风险。
-本项目**不提供**修改后的 exe 文件，只提供这个 4 字节补丁脚本。
+**换了别的游戏版本？**
+工具会拒绝执行（字节对不上）。这些偏移只适用于 **1.0.7 build 170910**。
+
+---
+
+## English
+
+A standalone patcher for the handful of numeric caps that live inside `Application-steam-x64.exe`. Each patch is an independent switch: install only what you need, undo only what you want.
+
+Double-click `打补丁_Patch.bat`, enter the game folder, and pick from the menu.
+
+Safety: every patch verifies its original 4 bytes before anything is written (wrong build ⇒ abort with no changes), a timestamped backup is created before each write, writes are atomic, the tool refuses to run while the game is open, already-applied patches are skipped, and everything is logged to `patch-log.txt`.
+
+Offsets apply to **Banished 1.0.7 build 170910** only.

@@ -1,4 +1,4 @@
-﻿# Banished 功能模组合集 v1.4.1
+# Banished 功能模组合集 v1.4.2
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
@@ -247,10 +247,10 @@ To reach 99999999 you need a four-byte patch:
 
 The optional/exe-patch/ folder ships a patcher:
 
-- apply-patch.bat 双击运行，按提示输入游戏目录
-- 脚本会逐处校验原字节，对不上就中止，不做任何修改；已打过的会跳过
+- 打补丁_Patch.bat 双击运行，输入游戏目录后按菜单选择要装的补丁
+- 每项独立开关：只装想要的，也可以只还原其中一项
 - 会自动备份原文件为 Application-steam-x64.exe.orig_backup
-- restore.bat 用于还原
+- 脚本逐处校验原字节，对不上就中止；自动备份、原子写入、游戏在运行会拒绝执行
 
 - apply-patch.bat prompts for the game folder and patches in place.
 - It verifies the original bytes first and aborts without touching anything if they do not match.
