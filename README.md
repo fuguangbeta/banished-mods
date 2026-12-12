@@ -1,20 +1,20 @@
-# Banished 功能模组合集 v1.4.2
+# Banished 功能模组合集 v1.5.0
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
 ## 关于本模组 · *About These Mods*
 
-这是一组针对 Banished 1.0.7（build 170910）的轻量玩法调整，一共十四个，每个功能一个独立文件。它们只改动游戏原有的几处数值与组件参数，不新增建筑、不替换贴图、不引入任何外部素材，十四个加起来不到 300 KB。
+这是一组针对 Banished 1.0.7（build 170910）的轻量玩法调整：十六个功能，放在二十个文件里（「市民体质」的速度/疾病/御寒三个开关有七种组合，各占一个文件）。它们只改动游戏原有的几处数值与组件参数，不新增建筑、不替换贴图、不引入任何外部素材，全部加起来不到 100 KB。
 
 设计上刻意保持「一个功能一个开关」：想要什么就放什么进去，不想要直接删掉对应文件，彼此之间没有依赖。模组一旦做成合集，用户就很难只留其中一两项；拆开之后，取舍权在自己手里。
 
-十二个模组都建立在同一个前提上：**只对之后新建的东西生效**。已经建好的谷仓不会因为装了模组就突然变大，已经生成的墓碑也不会因为改了寿命而提前消失。这是存档本身的机制，不是模组的取舍。
+所有模组都建立在同一个前提上：**只对之后新建的东西生效**。已经建好的谷仓不会因为装了模组就突然变大，已经生成的墓碑也不会因为改了寿命而提前消失。这是存档本身的机制，不是模组的取舍。
 
 有一点需要提前说明：这些模组采用「覆盖原版模板」的方式实现，所以与修改同类内容的模组天然冲突。如果你在玩 MegaMod、Colonial Charter 这类大型合集，基本上装不上。具体见第 5 节。
 
 地形工具是这组里唯一需要动手操作的功能。它借用了游戏里采石场那套「建成即重塑地形」的机制，用 1×1 的模板把改动范围压到单格，从而绕开原版「坡度太大不能建造」的限制。用法和边界在第 3 节写清楚了，建议先读一遍。
 
-This is a small set of gameplay tweaks for Banished 1.0.7 (build 170910): fourteen mods, one file each. They only change a handful of existing values and component parameters, with no new buildings, no replacement textures and no external assets, so the whole set stays under 30 KB.
+This is a small set of gameplay tweaks for Banished 1.0.7 (build 170910): sixteen features across twenty files (the speed / disease / cold-resistance switches of "citizen" have seven combinations, one file each). They only change a handful of existing values and component parameters, with no new buildings, no replacement textures and no external assets, so the whole set stays under 100 KB.
 
 The design keeps one feature per switch on purpose: drop in what you want, delete what you do not, and nothing depends on anything else. Mod packs tend to remove that choice; keeping the files separate keeps it with you.
 
@@ -27,9 +27,9 @@ The terrain tools are the only part that needs hands-on use. They borrow the qua
 ---
 ## 1. 模组清单 · *Mod List*
 
-十四个文件都放在 mods/ 目录下。
+二十个文件都放在 mods/ 目录下。
 
-All fourteen files live in mods/.
+All twenty files live in mods/.
 
 | 文件 · File | 名称 · Name | 改动 · What it changes |
 |---|---|---|
@@ -40,13 +40,23 @@ All fourteen files live in mods/.
 | terratools.pkm | 地形工具 | 三个 1×1 工具：抬高 1 格 / 降低 1 格 / 整平 |
 | tombstonehalf.pkm | 墓碑留存时间减半 | 墓碑寿命 60→30 个月，容差 12→6 |
 | tooldurability.pkm | 工具寿命提升 | 铁质工具耐久 100→200、钢制 200→400 |
-| citizen.pkm | 市民体质 | 受寒量 12/6/3；野外/道路/石板路速度 0.67/1.34/1.67 |
+| citizen_all.pkm | 市民体质·全部 | 行走速度 0.67/1.34/1.67 + 疾病频率提高 + 受寒 12/6/3（推荐） |
+| citizen_speed_disease.pkm | 市民体质·速度疾病 | 速度 + 疾病 |
+| citizen_speed_warmth.pkm | 市民体质·速度御寒 | 速度 + 御寒 |
+| citizen_speed.pkm | 市民体质·仅速度 | 只改行走速度 |
+| citizen_disease_warmth.pkm | 市民体质·疾病御寒 | 疾病 + 御寒（速度原版） |
+| citizen_disease.pkm | 市民体质·仅疾病 | 只改疾病 |
+| citizen_warmth.pkm | 市民体质·仅御寒 | 只改御寒 |
 | herbregrow.pkm | 草药再生 | 草药随林木自然生长，幼林亦能出产；单次收获 4~5 |
 | weather.pkm | 天气 | 雨日约占一成四，晴天约占四成四；冬最湿最阴，夏最晒 |
 | schoolcapacity.pkm | 学校容量提升 | 学校在册学生上限 20→40 |
 | hospitalcapacity.pkm | 医院容量提升 | 诊所收治病人上限 30→60 |
 | tunneloptimize.pkm | 隧道优化 | 隧道拆除后可在原处重新修建 |
 | fishdockradius.pkm | 渔场范围提升 | 渔业码头作业半径 14→20（覆盖面积约 2 倍） |
+
+**「市民体质」的七个文件只能选一个。** 行走速度、疾病、御寒改的是同一份游戏数据（`Template/Citizen.rsc`），引擎只保留最后加载的那一份；而且游戏判断模组冲突时看的也是这个文件，两个都放会在模组列表里标红。所以把三种开关的组合预先做好，按需装一个。
+
+**Only one of the seven `citizen_*.pkm` may be installed.** Speed, disease and cold resistance all live in the same game data (`Template/Citizen.rsc`): the engine keeps one copy, and the mod list flags any two mods touching that file as conflicting. The package therefore ships the seven combinations ready-made.
 
 ---
 
@@ -98,9 +108,17 @@ Iron and steel tools both last twice as long: iron from 100 to 200, steel from 2
 
 ### 1.8 市民体质 · *Citizen Constitution*
 
-把居民的两项体质参数一起调整：受寒量变成「无衣 12 / 普通衣物 6 / 冬季大衣 3」，冬天穿衣服能在室外待更久；行走速度变成野外 0.67、道路 1.34、石板路 1.67，野地与道路的差距拉开，市民更愿意绕远走大路。
+三个开关：
 
-Two citizen values move together: monthly cold gain becomes 12 / 6 / 3 for no clothing, normal coats and winter coats, and walk speeds become 0.67 off-road, 1.34 on dirt roads and 1.67 on stone roads, so citizens prefer a longer paved route to a short cut through the fields.
+- **行走速度**：野外 0.67 / 道路 1.34 / 石板路 1.67，野地与道路差距拉开，市民更愿意绕远走大路。
+- **疾病**：疾病爆发频率提高。满健康的 500 人镇约 5 年一次（原版约 40 年一次），健康差的镇子会更频繁。
+- **御寒**：受寒量变成「无衣 12 / 普通衣物 6 / 冬季大衣 3」，冬天穿衣服能在室外待更久。
+
+三项改的是同一份游戏数据（`Template/Citizen.rsc`），引擎只保留最后加载的那一份，游戏判断模组冲突时看的也是这个文件。所以三种开关的七种组合各做了一个文件，**一次只装一个**；开关工具里仍然是三个独立开关，程序按组合自动挑文件。
+
+Three switches: **walk speed** (0.67 off-road / 1.34 dirt road / 1.67 stone road), **disease** (outbreaks roughly every 5 years in a healthy 500-citizen town versus about 40 years vanilla), and **cold resistance** (monthly cold gain 12 / 6 / 3 for no clothing, normal coats and winter coats).
+
+All three live in the same game data, so the engine keeps one copy and the mod list treats any two mods touching it as conflicting. The package therefore ships the seven combinations as separate files — install exactly one. The switch tool still presents three independent switches and picks the matching file for you.
 ### 1.9 学校容量提升 · *Bigger School*
 
 一所学校同时容纳的学生从 20 人提到 40 人。一位老师能带更多学生，教育铺开得更快，孩子不用排队等学位。
@@ -269,7 +287,7 @@ The other mods work fine without the patch; the limit simply stays at 999999.
 
 ## 5. 兼容性 · *Compatibility*
 
-十四个模组都通过覆盖原版模板实现，所以只要别的模组改了同一处内容，就会冲突。
+这些模组都通过覆盖原版模板实现，所以只要别的模组改了同一处内容，就会冲突。
 
 All of them work by overriding vanilla templates, so any mod that touches the same content will conflict.
 
