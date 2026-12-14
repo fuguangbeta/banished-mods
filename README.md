@@ -6,7 +6,7 @@
 
 最新版：**[v1.5.1](https://github.com/fuguangbeta/banished-mods/releases/latest)** → `Banished-DSH-Mods-v1.5.1.zip`（88 KB，含 20 个模组、模组开关、两个主程序补丁）
 
-网盘备份：百度网盘「Banished模组合集」文件夹
+网盘备份：[百度网盘](https://pan.baidu.com/s/1wrqg_M5ldFpFARPfJH3anA)（提取码 `bmod`），里面是同一个文件夹，含全部历史版本
 
 ## 关于本模组 · *About These Mods*
 
