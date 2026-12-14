@@ -250,7 +250,7 @@ The component that reshapes terrain (the one quarries use) follows the floor mes
 | **疾病频率补丁**（新增）| 疾病抽签按游戏时间推进、分母用实际市民数、读档保护、满健康豁免 | 人口越多病越密、倍速越快病越少，与文档里的频率对不上 |
 | **资源上限补丁** | 资源上限 999999 → 99999999，贸易数量 9999 → 99999 | 资源上限停在 999999 |
 
-**Disease frequency patch (new).** It makes the disease roll advance with game time instead of frames (so game speed no longer dilutes it), uses the actual citizen count as the denominator (so population no longer inflates it), clamps the abnormal timestep right after loading a save, and gives full-health citizens a 1/40 chance factor. Both patches are byte-disjoint, reversible, and can be installed in any order.
+**Disease frequency patch (new).** It makes the disease roll advance with game time instead of frames (so game speed no longer dilutes it), uses the actual citizen count as the denominator (so population no longer inflates it), clamps the abnormal timestep right after loading a save, and makes full-health citizens unable to start an outbreak on their own (they can still be infected). Both patches are byte-disjoint, reversible, and can be installed in any order.
 
 ### 4.1 资源上限与贸易数量 · *Bigger Resource Limit*
 
