@@ -2,6 +2,12 @@
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
+## 下载 · *Download*
+
+最新版：**[v1.5.1](https://github.com/fuguangbeta/banished-mods/releases/latest)** → `Banished-DSH-Mods-v1.5.1.zip`（88 KB，含 20 个模组、模组开关、两个主程序补丁）
+
+网盘备份：百度网盘「Banished模组合集」文件夹
+
 ## 关于本模组 · *About These Mods*
 
 这是一组针对 Banished 1.0.7（build 170910）的轻量玩法调整：十六个功能，放在二十个文件里（「市民体质」的速度/疾病/御寒三个开关有七种组合，各占一个文件）。它们只改动游戏原有的几处数值与组件参数，不新增建筑、不替换贴图、不引入任何外部素材，全部加起来不到 100 KB。
