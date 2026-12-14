@@ -1,4 +1,4 @@
-﻿
+
 <#
     Banished EXE Patcher  -  standalone, per-patch, reversible.
     All patches touch ONLY Application-steam-x64.exe.
@@ -42,8 +42,12 @@ $Patches = @(
 )
 
 function Write-Log([string]$Text) {
-    $line = "[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $Text
-    Add-Content -Path $LogPath -Value $line -Encoding UTF8
+    # Logging is auxiliary. A failed log write must never abort a patch:
+    # it once threw before Save-Exe ran, so the patch silently never hit disk.
+    try {
+        $line = "[{0}] {1}" -f (Get-Date -Format "yyyy-MM-dd HH:mm:ss"), $Text
+        Add-Content -Path $LogPath -Value $line -Encoding UTF8 -ErrorAction Stop
+    } catch { }
 }
 
 function Get-GameDir {

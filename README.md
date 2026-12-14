@@ -1,4 +1,4 @@
-# Banished 功能模组合集 v1.5.0
+# Banished 功能模组合集 v1.5.1
 
 [![版本](https://img.shields.io/github/v/release/fuguangbeta/banished-mods?label=%E7%89%88%E6%9C%AC&color=blue)](https://github.com/fuguangbeta/banished-mods/releases) ![游戏](https://img.shields.io/badge/%E6%B8%B8%E6%88%8F-Banished%201.0.7%20%28170910%29-8B5A2B) ![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows-0078D4) [![许可](https://img.shields.io/github/license/fuguangbeta/banished-mods?label=%E8%AE%B8%E5%8F%AF)](https://github.com/fuguangbeta/banished-mods/blob/main/LICENSE) [![Star](https://img.shields.io/github/stars/fuguangbeta/banished-mods?label=Star&color=yellow)](https://github.com/fuguangbeta/banished-mods/stargazers) [![总下载](https://img.shields.io/github/downloads/fuguangbeta/banished-mods/total?label=%E6%80%BB%E4%B8%8B%E8%BD%BD&color=2ea44f)](https://github.com/fuguangbeta/banished-mods/releases)
 
@@ -40,13 +40,13 @@ All twenty files live in mods/.
 | terratools.pkm | 地形工具 | 三个 1×1 工具：抬高 1 格 / 降低 1 格 / 整平 |
 | tombstonehalf.pkm | 墓碑留存时间减半 | 墓碑寿命 60→30 个月，容差 12→6 |
 | tooldurability.pkm | 工具寿命提升 | 铁质工具耐久 100→200、钢制 200→400 |
-| citizen_all.pkm | 市民体质·全部 | 行走速度 0.67/1.34/1.67 + 疾病频率提高 + 受寒 12/6/3（推荐） |
-| citizen_speed_disease.pkm | 市民体质·速度疾病 | 速度 + 疾病 |
-| citizen_speed_warmth.pkm | 市民体质·速度御寒 | 速度 + 御寒 |
-| citizen_speed.pkm | 市民体质·仅速度 | 只改行走速度 |
-| citizen_disease_warmth.pkm | 市民体质·疾病御寒 | 疾病 + 御寒（速度原版） |
-| citizen_disease.pkm | 市民体质·仅疾病 | 只改疾病 |
-| citizen_warmth.pkm | 市民体质·仅御寒 | 只改御寒 |
+| citizen_all.pkm | 市民体质(全部) | 行走速度 0.67/1.34/1.67 + 疾病新曲线与参数 + 受寒 12/6/3（推荐） |
+| citizen_speed_disease.pkm | 市民体质(速度疾病) | 速度 + 疾病 |
+| citizen_speed_warmth.pkm | 市民体质(速度御寒) | 速度 + 御寒 |
+| citizen_speed.pkm | 市民体质(仅速度) | 只改行走速度 |
+| citizen_disease_warmth.pkm | 市民体质(疾病御寒) | 疾病 + 御寒（速度原版） |
+| citizen_disease.pkm | 市民体质(仅疾病) | 只改疾病 |
+| citizen_warmth.pkm | 市民体质(仅御寒) | 只改御寒 |
 | herbregrow.pkm | 草药再生 | 草药随林木自然生长，幼林亦能出产；单次收获 4~5 |
 | weather.pkm | 天气 | 雨日约占一成四，晴天约占四成四；冬最湿最阴，夏最晒 |
 | schoolcapacity.pkm | 学校容量提升 | 学校在册学生上限 20→40 |
@@ -241,7 +241,18 @@ The component that reshapes terrain (the one quarries use) follows the floor mes
 
 ---
 
-## 4. 资源上限提升与可执行文件补丁 · *Bigger Resource Limit and the Executable Patch*
+## 4. 可执行文件补丁 · *Executable Patches*
+
+发布包里有**两个互不重叠**的主程序补丁，都只改 `Application-steam-x64.exe`，都带一键还原，可以只装一个、也可以都装（顺序随意，实测两种顺序结果一致）：
+
+| 补丁 | 改什么 | 不装的后果 |
+|---|---|---|
+| **疾病频率补丁**（新增）| 疾病抽签按游戏时间推进、分母用实际市民数、读档保护、满健康豁免 | 人口越多病越密、倍速越快病越少，与文档里的频率对不上 |
+| **资源上限补丁** | 资源上限 999999 → 99999999，贸易数量 9999 → 99999 | 资源上限停在 999999 |
+
+**Disease frequency patch (new).** It makes the disease roll advance with game time instead of frames (so game speed no longer dilutes it), uses the actual citizen count as the denominator (so population no longer inflates it), clamps the abnormal timestep right after loading a save, and gives full-health citizens a 1/40 chance factor. Both patches are byte-disjoint, reversible, and can be installed in any order.
+
+### 4.1 资源上限与贸易数量 · *Bigger Resource Limit*
 
 limit8digit.pkm 只是把输入框放宽到 8 位。游戏本体里还有一个 999999 的上限写在 Application-steam-x64.exe 里，模组改不到。
 
